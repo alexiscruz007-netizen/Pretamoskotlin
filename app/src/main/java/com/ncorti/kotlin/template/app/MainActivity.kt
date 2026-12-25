@@ -1,6 +1,6 @@
 package com.ncorti.kotlin.template.app
 
-import android.content.Intent
+com.ejemplo.miapp android.content.Intent
 import android.os.Bundle
 import android.view.View
 import androidx.appcompat.app.AppCompatActivity
