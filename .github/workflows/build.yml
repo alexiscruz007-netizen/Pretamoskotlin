@@ -1,4 +1,4 @@
-name: Crear y Compilar APK Limpia
+name: Compilar APK Limpia 
 
 on:
   workflow_dispatch:
@@ -19,10 +19,9 @@ jobs:
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Generar estructura limpia de Android Kotlin
+      - name: Crear proyecto Kotlin desde cero
         run: |
           mkdir -p app/src/main/java/com/ejemplo/miapp
-          mkdir -p gradle/wrapper
 
           cat << 'EOF' > settings.gradle.kts
           pluginManagement {
@@ -123,7 +122,7 @@ jobs:
           }
           EOF
 
-      - name: Instalar Gradle y Compilar APK
+      - name: Compilar APK
         run: |
           gradle wrapper --gradle-version 8.4
           chmod +x ./gradlew
